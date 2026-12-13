@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Music Picker</title>
+    <style>
+        body {
+            background-color: #161b22;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .box {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 20px;
+            background-color: #21262d;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #d4af37;
+            margin-top: 0;
+        }
+
+        select, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 8px;
+            border-radius: 5px;
+        }
+
+        select {
+            width: 100%;
+            background-color: #161b22;
+            color: #ffffff;
+            border: 1px solid #555555;
+        }
+
+        button {
+            background-color: #d4af37;
+            color: #000000;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #e6c34a;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #161b22;
+            border-left: 4px solid #d4af37;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1>Classical Music Picker</h1>
+        <p>Select a classical type below and click the button for a random piece.</p>
+
+        <label for="category">Choose a Type:</label>
+        <select id="category">
+            <option value="piano">Piano Concertos</option>
+            <option value="violin">Violin Concertos</option>
+            <option value="symphony">Symphonies</option>
+        </select>
+
+        <button onclick="pickSong()">Pick a Random Piece</button>
+
+        <p id="result">Your piece will show up here!</p>
+
+        <hr>
+
+        <p><strong>Included Types:</strong></p>
+        <ul>
+            <li>Piano Concertos</li>
+            <li>Violin Concertos</li>
+            <li>Symphonies</li>
+        </ul>
+    </div>
+
+    <script>
+        var musicList = {
+            piano: [
+                "Piano Concerto No. 2 - Sergei Rachmaninoff",
+                "Piano Concerto No. 1 - Frédéric Chopin",
+                "Piano Concerto No. 21 - Wolfgang Amadeus Mozart",
+                "Piano Concerto No. 5 'Emperor' - Ludwig van Beethoven"
+            ],
+            violin: [
+                "Violin Concerto in D Major - Pyotr Ilyich Tchaikovsky",
+                "Violin Concerto in E Minor - Felix Mendelssohn",
+                "The Four Seasons: 'Winter' - Antonio Vivaldi",
+                "Violin Concerto No. 1 - Max Bruch"
+            ],
+            symphony: [
+                "Symphony No. 9 'From the New World' - Antonín Dvořák",
+                "Symphony No. 5 - Ludwig van Beethoven",
+                "Symphony No. 40 - Wolfgang Amadeus Mozart",
+                "Symphony No. 6 'Pathétique' - Pyotr Ilyich Tchaikovsky"
+            ]
+        };
+
+        var lastPick = "";
+
+        function pickSong() {
+            var selected = document.getElementById("category").value;
+            var songs = musicList[selected];
+
+            var randomIndex = Math.floor(Math.random() * songs.length);
+            var chosen = songs[randomIndex];
+            if (chosen === lastPick) {
+                randomIndex = (randomIndex + 1) % songs.length;
+                chosen = songs[randomIndex];
+            }
+
+            lastPick = chosen;
+            document.getElementById("result").innerHTML = "Listen to: " + chosen;
+        }
+    </script>
+
+</body>
+</html>
